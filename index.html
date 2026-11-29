@@ -59,12 +59,8 @@
     .feature h3 a, .card h3 a { text-decoration: none; }
     .feature .tagline { font: 400 clamp(1.15rem, 1.6vw, 1.35rem)/1.35 var(--display); letter-spacing: -.01em; }
     .feature .project-notes { margin-top: .25rem; }
-    .releases { margin-top: .5rem; border-top: 1px solid var(--line); }
-    .releases li { padding: .8rem 0; border-bottom: 1px solid var(--line); }
-    .releases a { font-weight: 500; font-variant-numeric: tabular-nums; }
-    .releases .label { margin-top: .1rem; }
 
-    .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 2.5rem); padding-bottom: clamp(4rem, 8vw, 6rem); }
+    .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 2.5rem); padding-bottom: clamp(4rem, 8vw, 6rem); }
     .card { display: flex; flex-direction: column; gap: .85rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
     .card h3 { font: 500 1.6rem/1.1 var(--display); letter-spacing: -.025em; }
     .card .title { font: 400 1.1rem/1.35 var(--display); letter-spacing: -.01em; }
@@ -110,27 +106,37 @@
         <p>Notes as of <time datetime="2026-11">November 2026</time></p>
       </header>
 
-      <article class="feature" aria-labelledby="unicraft-title">
-        <a href="/unicraft/" tabindex="-1" aria-hidden="true"><img src="assets/unicraft.jpg" width="640" height="480" alt=""></a>
+      <article class="feature" aria-labelledby="disproofrua-title">
+        <a href="/disproofrua/" tabindex="-1" aria-hidden="true"><img src="/disproofrua/assets/fold-clothes.jpg" width="640" height="480" alt=""></a>
         <div class="body">
-          <span class="label">Agent Preview · November 2026</span>
+          <span class="label">Agent preview · November 2026</span>
+          <h3 id="disproofrua-title"><a href="/disproofrua/">DisproofRUA</a></h3>
+          <p class="tagline">A robot agent that checks what its actions changed</p>
+          <p class="people"><a href="https://zyy0530.github.io/">Ziyue Wang</a>, <a href="https://lzhou1110.github.io/">Liyi Zhou</a></p>
+          <dl class="project-notes">
+            <dt>Where we started</dt>
+            <dd>In the RoboDojo simulation, sending a command to close the gripper tells us what the robot was asked to do. Whether it actually picked up the object is a separate question. The agent had cameras and measured robot state to work with.</dd>
+            <dt>What we tried</dt>
+            <dd>We let the agent write a short control program, run it, and look again before choosing its next move. The pilot records what happened across 340 episodes, including the attempts that failed.</dd>
+          </dl>
+          <p class="links"><a href="/disproofrua/">Project site</a><a href="/disproofrua/#gallery">Browse rollouts</a></p>
+        </div>
+      </article>
+
+      <div class="cards">
+        <article class="card" aria-labelledby="unicraft-title">
+          <span class="label">Paper · November 2026</span>
           <h3 id="unicraft-title"><a href="/unicraft/">UniCraft</a></h3>
-          <p class="tagline">Robot-use agents for manipulation</p>
+          <p class="title">Alignment Drives Reuse</p>
           <p class="people"><a href="https://zyy0530.github.io/">Ziyue Wang</a>, Yaopeng Yang, <a href="https://lzhou1110.github.io/">Liyi Zhou</a></p>
           <dl class="project-notes">
             <dt>Where we started</dt>
             <dd>In the simulators we used, two robot arms could describe the same object in different coordinate frames and expect different commands to pick it up. Experience with one arm was hard to reuse on the next.</dd>
             <dt>What we tried</dt>
             <dd>We asked how much of a skill could travel if the commands had a common meaning. We gave six simulated robots a common interface and used their experience to build one skill library. Then we froze the library and tested it on new robots.</dd>
-            </dl>
-          <ul class="releases" aria-label="UniCraft releases">
-            <li><a href="/unicraft/">unicraft-agent-preview-20261129</a><span class="label">Agent Preview · Camera-guided RoboDojo Sim Agent Track pilot</span></li>
-            <li><a href="/unicraft/concept/">unicraft-poc-20261119</a><span class="label">Proof of Concept · Skill transfer paper</span></li>
-          </ul>
-        </div>
-      </article>
-
-      <div class="cards">
+          </dl>
+          <p class="links"><a href="/unicraft/">Project site</a><a href="https://arxiv.org/abs/2611.26376v1">Paper (arXiv)</a></p>
+        </article>
         <article class="card" aria-labelledby="evohunt-title">
           <span class="label">Paper · June 2026</span>
           <h3 id="evohunt-title">A3 · EvoHunt</h3>
