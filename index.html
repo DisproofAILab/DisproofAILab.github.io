@@ -49,12 +49,18 @@
     .releases li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
     .releases a { font-weight: 500; font-variant-numeric: tabular-nums; }
     .releases span { color: var(--muted); font-size: .875rem; text-align: right; }
+    .index { margin: clamp(2.5rem, 5vw, 4rem) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); }
+    .index li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: .25rem clamp(1.5rem, 5vw, 4.5rem); padding: 1.25rem 0; border-bottom: 1px solid var(--line); }
+    .index .name { font-weight: 500; }
+    .index .status { display: block; color: var(--faint); font-size: .85rem; font-weight: 400; }
+    .index .title { font: 400 1.15rem/1.35 var(--display); letter-spacing: -.01em; }
+    .index .links { display: flex; flex-wrap: wrap; gap: .3rem 1.25rem; margin-top: .4rem; font-size: .9rem; color: var(--muted); }
     .foot { border-top: 1px solid var(--line); }
     .foot .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 80px; color: var(--muted); font-size: .875rem; }
     .foot nav { display: flex; gap: 1.5rem; }
     @media (max-width: 760px) {
       .wrap { width: calc(100% - 40px); }
-      .section-head, .project { grid-template-columns: 1fr; }
+      .section-head, .project, .index li { grid-template-columns: 1fr; }
       .releases li { flex-direction: column; gap: .1rem; }
       .releases span { text-align: left; }
     }
@@ -82,6 +88,7 @@
       <div class="wrap">
         <header class="section-head">
           <h2 id="projects-title">Projects</h2>
+          <p>Agents, benchmarks and audits. Each project keeps its own releases and artifacts.</p>
         </header>
 
         <article class="project" aria-labelledby="unicraft-title">
@@ -96,6 +103,23 @@
             </ul>
           </div>
         </article>
+
+        <ul class="index" aria-label="More projects">
+          <li>
+            <p class="name">Robot reward audit<span class="status">Research</span></p>
+            <div>
+              <p class="title">How Robot Manipulation Agents Hack Benchmark Rewards</p>
+              <p class="links"><a href="https://github.com/DisproofAILab/robot-reward-audit">GitHub</a></p>
+            </div>
+          </li>
+          <li>
+            <p class="name">A0<span class="status">Release in preparation</span></p>
+            <div>
+              <p class="title">Can AI Agents Find Flaws in Cryptographic Proofs?</p>
+              <p class="links"><a href="https://github.com/DisproofAILab/A0-Artifacts">Artifacts on GitHub</a></p>
+            </div>
+          </li>
+        </ul>
       </div>
     </section>
   </main>
