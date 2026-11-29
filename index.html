@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Disproof AI Lab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Disproof AI Lab. Disproving assumptions in AI security.">
+  <meta property="og:title" content="Disproof AI Lab">
+  <meta property="og:description" content="Disproving assumptions in AI security.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#ffffff">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #111;
+      --muted: #6b6b6b;
+      --faint: #9a9a9a;
+      --line: #e6e6e6;
+      --tint: #f6f6f4;
+      --sans: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --display: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: #fff; color: var(--ink); font: 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, p { margin: 0; }
+    a { color: inherit; text-decoration: underline; text-decoration-color: #c8c8c8; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+    a:hover { text-decoration-color: currentColor; }
+    :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+    .wrap { width: min(100% - 64px, 1160px); margin-inline: auto; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; min-height: 72px; }
+    .wordmark { font-weight: 600; letter-spacing: -.01em; text-decoration: none; }
+    .topbar nav { display: flex; gap: 1.75rem; font-size: .9rem; }
+    .topbar nav a { color: var(--muted); text-decoration: none; }
+    .topbar nav a:hover { color: var(--ink); }
+    .hero { padding: clamp(4rem, 12vw, 9rem) 0 clamp(3.5rem, 8vw, 6rem); }
+    .hero h1 { max-width: 14ch; font: 500 clamp(2.8rem, 7vw, 5.6rem)/1.02 var(--display); letter-spacing: -.035em; text-wrap: balance; }
+    .hero p { margin-top: 1.5rem; max-width: 34rem; color: var(--muted); font-size: clamp(1.05rem, 1.5vw, 1.2rem); line-height: 1.55; }
+    .section { padding: clamp(3rem, 7vw, 5.5rem) 0; border-top: 1px solid var(--line); }
+    .section-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: .75rem clamp(2rem, 5vw, 4.5rem); align-items: baseline; margin-bottom: clamp(2rem, 4vw, 3rem); }
+    h2 { font: 500 clamp(1.75rem, 3vw, 2.4rem)/1.1 var(--display); letter-spacing: -.025em; }
+    .section-head p { color: var(--muted); }
+    .project { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.5rem, 5vw, 4.5rem); align-items: start; padding-top: 1.5rem; border-top: 1px solid var(--ink); }
+    .project img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--tint); }
+    .project h3 { font: 500 clamp(1.5rem, 2.4vw, 2rem)/1.15 var(--display); letter-spacing: -.02em; }
+    .project h3 a { text-decoration: none; }
+    .project .tagline { margin-top: .5rem; font-size: 1.1rem; }
+    .project .summary { margin-top: 1rem; max-width: 36rem; color: var(--muted); }
+    .releases { margin: 1.75rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+    .releases li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+    .releases a { font-weight: 500; font-variant-numeric: tabular-nums; }
+    .releases span { color: var(--muted); font-size: .875rem; text-align: right; }
+    .foot { border-top: 1px solid var(--line); }
+    .foot .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 80px; color: var(--muted); font-size: .875rem; }
+    .foot nav { display: flex; gap: 1.5rem; }
+    @media (max-width: 760px) {
+      .wrap { width: calc(100% - 40px); }
+      .section-head, .project { grid-template-columns: 1fr; }
+      .releases li { flex-direction: column; gap: .1rem; }
+      .releases span { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="wordmark" href="./">Disproof AI Lab</a>
+    <nav aria-label="Lab">
+      <a href="#projects">Projects</a>
+      <a href="https://github.com/DisproofAILab">GitHub</a>
+      <a href="https://huggingface.co/DisproofAILab">Hugging Face</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="wrap">
+        <h1 id="title">Disproving assumptions in AI security</h1>
+        <p>We build self-evolving agents for real-world vulnerability discovery, rigorous validation, and cyber defense.</p>
+      </div>
+    </section>
+
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <header class="section-head">
+          <h2 id="projects-title">Projects</h2>
+        </header>
+
+        <article class="project" aria-labelledby="unicraft-title">
+          <a href="/unicraft-website/" tabindex="-1" aria-hidden="true"><img src="assets/unicraft.jpg" width="640" height="480" alt=""></a>
+          <div>
+            <h3 id="unicraft-title"><a href="/unicraft-website/">UniCraft</a></h3>
+            <p class="tagline">Robot-use agents for manipulation</p>
+            <p class="summary">Two releases so far: a proof of concept that learns reusable skills across robots and benchmarks, and an agent preview that acts on camera evidence in the RoboDojo Sim Agent Track.</p>
+            <ul class="releases" aria-label="UniCraft releases">
+              <li><a href="/unicraft-website/">unicraft-agent-preview-20261129</a><span>Agent Preview · RoboDojo Sim Agent Track pilot</span></li>
+              <li><a href="/unicraft-website/concept/">unicraft-poc-20261119</a><span>Proof of Concept · paper</span></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Disproof AI Lab</span>
+      <nav aria-label="Elsewhere">
+        <a href="https://github.com/DisproofAILab">GitHub</a>
+        <a href="https://huggingface.co/DisproofAILab">Hugging Face</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
