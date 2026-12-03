@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Disproof AI Lab</title>
+  <script>
+    const destination = new URL(window.location.href);
+    if (destination.pathname.startsWith('/a0/')) {
+      destination.pathname = '/A0-Artifacts/' + destination.pathname.slice('/a0/'.length);
+      document.documentElement.hidden = true;
+      window.location.replace(destination.href);
+    } else {
+      document.title = "Page not found | Disproof AI Lab";
+    }
+  </script>
+</head>
+<body>
+  <script>
+    if (!document.documentElement.hidden) {
+      const heading = document.createElement("h1");
+      heading.textContent = "Page not found";
+      document.body.append(heading);
+    }
+  </script>
+  <p>Visit the <a href="/">Disproof AI Lab homepage</a> or the <a href="/A0-Artifacts/">A0 project website</a>.</p>
+</body>
+</html>
